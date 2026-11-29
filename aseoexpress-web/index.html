@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AseoExpress Danlí · Sistema de Gestión de la Calidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a3532;--ink2:#2b2724;--sand:#e8e1db;--taupe:#6b5f56;--gold:#c9a46b;--cream:#f4efe9;--serif:'Playfair Display',Georgia,serif;--sans:'Jost','Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink2);color:var(--cream);font-family:var(--sans);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;display:flex;align-items:center}
+.slide.on{opacity:1;visibility:visible}
+.bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#4a423d,#2b2724 70%)}
+.bg::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 50% at 25% 30%,rgba(201,164,107,.35),transparent 70%),radial-gradient(35% 45% at 80% 75%,rgba(232,225,219,.18),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.9) brightness(.9)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,39,36,.05),rgba(43,39,36,.3))}
+@keyframes drift{to{transform:translate(6%,-5%) scale(1.15) rotate(4deg)}}
+.panel{position:relative;margin-left:auto;width:min(66%,980px);height:84%;margin-right:5%;background:rgba(58,53,50,.6);backdrop-filter:blur(4px);clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);padding:4% 6% 4% 11%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.panel.light{background:rgba(232,225,219,.86);color:var(--ink)}
+.slide:nth-child(even) .panel{margin-left:5%;margin-right:auto;clip-path:polygon(0 0,93% 0,100% 100%,0 100%);padding:4% 11% 4% 6%}
+.strip{position:absolute;left:0;bottom:6%;width:38%;height:11%;background:var(--sand);clip-path:polygon(0 0,92% 0,100% 100%,0 100%);opacity:.6}
+.slide:nth-child(even) .strip{left:auto;right:0;transform:scaleX(-1)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.05}
+h1{font-size:clamp(2.4rem,6vw,5rem)} h1 b{font-family:var(--sans);font-weight:600;display:block;letter-spacing:.02em;font-size:.6em;margin-top:.15em}
+h2{font-size:clamp(1.6rem,3.2vw,2.7rem);margin-bottom:.4em;color:var(--gold)}
+.light h2{color:var(--taupe)}
+p,li{font-size:clamp(.85rem,1.3vw,1.15rem);line-height:1.5;font-weight:300;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.sub{font-size:.95rem;letter-spacing:.06em;color:var(--gold);margin-bottom:.8em}
+ul{list-style:none;padding:0} li{padding:.3em 0 .3em 1.3em;position:relative} li::before{content:"";position:absolute;left:0;top:.95em;width:.6em;height:1px;background:var(--gold)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center} .cols h3{font-family:var(--serif);font-weight:500;color:var(--taupe);margin-bottom:.3em;font-size:1.3rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.card{border:1px solid #c9a46b88;background:rgba(43,39,36,.35);padding:.8rem 1rem} .card b{display:block;font-family:var(--serif);font-weight:500;color:var(--gold);font-size:1.15rem;margin-bottom:.2em}
+.card p{font-size:.9rem}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease;transition-delay:calc(var(--d,0)*1s + .5s)}
+.on .rv{opacity:1;transform:none}
+@keyframes pin{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+@keyframes pout{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+@keyframes stp{from{translate:-110% 0}}
+@keyframes stq{from{translate:110% 0}}
+.on .panel{animation:pin 1.3s cubic-bezier(.2,.7,.2,1) both}
+.slide:nth-child(even).on .panel{animation-name:pout}
+.on .strip{animation:stp 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+.slide:nth-child(even).on .strip{animation-name:stq}
+.light p,.light li,.light h2{text-shadow:none}
+.light .card{background:rgba(255,255,255,.45);border-color:#6b5f56aa}
+.light .card b{color:var(--taupe)}
+svg{width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s ease;transition-delay:calc(var(--d,0)*1s + .6s)}
+.on .ln{stroke-dashoffset:0}
+.nd{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1.2);transition-delay:calc(var(--d,0)*1s + .6s)} .on .nd{opacity:1;transform:none}
+.nd rect,.nd path.dm{fill:var(--ink2);stroke:var(--gold);stroke-width:1.5} .nd text{fill:var(--cream);font:400 14px var(--sans);text-anchor:middle}
+.ring{fill:none;stroke:#fff3;stroke-width:12} .arc{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round;stroke-dasharray:var(--len) 400;stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s cubic-bezier(.2,.7,.2,1);transition-delay:1s}
+.on .arc{stroke-dashoffset:0}
+.gauges{display:flex;gap:1.5rem;justify-content:space-around;text-align:center;margin-bottom:1rem} .gauges svg{width:130px}
+.gauges text{fill:var(--cream);font:500 28px var(--serif);text-anchor:middle} .gauges small{display:block;font-size:.85rem;margin-top:.3rem}
+.bar{margin:.7rem 0} .bar span{font-size:.9rem;display:flex;justify-content:space-between} .bar i{display:block;height:8px;background:#fff3;margin-top:.3rem} .bar i::after{content:"";display:block;height:100%;width:0;background:var(--gold);transition:width 2.4s cubic-bezier(.2,.7,.2,1) 1s} .on .bar i::after{width:var(--w)}
+#hud{position:fixed;left:0;right:0;bottom:0;height:4px;background:#fff2;z-index:9} #hud i{display:block;height:100%;width:0;background:var(--gold)}
+#help{position:fixed;bottom:12px;left:16px;z-index:9;font-size:.75rem;opacity:.55}
+#num{position:fixed;top:14px;right:22px;z-index:9;font-family:var(--serif);font-size:1.1rem;color:var(--sand)}
+@media(max-width:800px){.panel,.slide:nth-child(even) .panel{width:94%;margin:auto;height:92%;clip-path:none;padding:6%;overflow:auto}.cols,.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body>
+<div id="deck"></div><div id="num"></div><div id="hud"><i></i></div>
+<div id="help">← → navegar · F pantalla completa · A modo grabación (avanza solo, 10:00) · V poner video de fondo en esta diapositiva</div>
+<script>
+const L=a=>'<ul>'+a.map((t,i)=>`<li class="rv" style="--d:${i*.25}">${t}</li>`).join('')+'</ul>';
+const C=a=>'<div class="cards">'+a.map(([t,x],i)=>`<div class="card rv" style="--d:${i*.2}"><b>${t}</b><p>${x}</p></div>`).join('')+'</div>';
+const G=(v,l,t,i)=>`<div class="rv" style="--d:${i*.3}"><svg viewBox="0 0 150 150"><circle class="ring" cx="75" cy="75" r="60"/><circle class="arc" style="--len:${(v/100*377).toFixed(0)}" cx="75" cy="75" r="60" transform="rotate(-90 75 75)"/><text x="75" y="86">${t}</text></svg><small>${l}</small></div>`;
+const B=(l,v,t)=>`<div class="bar rv"><span>${l}<b>${t}</b></span><i style="--w:${v}%"></i></div>`;
+const S9=['Seiri','Seiton','Seiso','Seiketsu','Shitsuke','Shikari','Shitsukoku','Seishoo','Seido'];
+const ring=()=>{let n='';S9.forEach((s,i)=>{const a=i/9*6.2832-1.5708,x=300+150*Math.cos(a),y=190+150*Math.sin(a);n+=`<g class="nd" style="--d:${i*.3}"><circle cx="${x}" cy="${y}" r="34" fill="#2b2724" stroke="#c9a46b"/><text x="${x}" y="${y+4}" style="font-size:12px">${s}</text></g>`});
+return `<svg viewBox="0 0 600 380"><circle class="ln" pathLength="1" cx="300" cy="190" r="150" style="--d:0"/>${n}<text x="300" y="204" style="font:500 40px var(--serif);fill:#c9a46b;text-anchor:middle">9S</text></svg>`};
+const P1=['Solicitud B2B / B2C','Asignación de cuadrilla y kit','Desplazamiento puntual','Ejecución con 9S','¿Cliente conforme?'];
+const P2=['Firma Hoja de Conformidad','Retorno a oficina','Cierre administrativo','Archivo físico y digital','Fin del ciclo'];
+const flow=()=>{let n='';const box=(t,x,y,i,dm)=>`<g class="nd" style="--d:${i*.55}">${dm?`<path class="dm" d="M${x-90} ${y}L${x} ${y-40}L${x+90} ${y}L${x} ${y+40}Z"/>`:`<rect x="${x-85}" y="${y-30}" width="170" height="60" rx="2"/>`}<text x="${x}" y="${y+5}">${t}</text></g>`;
+P1.forEach((t,i)=>n+=box(t,100+i*200,80,i,i==4));P2.forEach((t,i)=>n+=box(t,900-i*200,260,i+5));
+return `<svg viewBox="0 0 1000 340"><path class="ln" pathLength="1" d="M100 80H900V260H100" style="--d:0;transition-duration:6s"/><path class="ln" pathLength="1" d="M900 40V10H700V50" style="--d:3.5;stroke:#e8e1db"/><text x="800" y="2" style="fill:#e8e1db;font:14px var(--sans);text-anchor:middle">No: corregir rutina</text><text x="935" y="175" style="fill:#c9a46b;font:14px var(--sans)">Sí</text>${n}</svg>`};
+const pdca=()=>{const q=[['Planear','Objetivos'],['Hacer','Ejecutar'],['Verificar','Indicadores'],['Actuar','Estandarizar']],pos=[[300,50],[470,190],[300,330],[130,190]];let n='';
+pos.forEach(([x,y],i)=>n+=`<g class="nd" style="--d:${i*.9}"><circle cx="${x}" cy="${y}" r="48" fill="#2b2724" stroke="#c9a46b"/><text x="${x}" y="${y-2}" style="font:500 17px var(--serif)">${q[i][0]}</text><text x="${x}" y="${y+16}" style="font-size:11px">${q[i][1]}</text></g>`);
+return `<svg viewBox="0 0 600 380"><circle class="ln" pathLength="1" cx="300" cy="190" r="140" style="--d:0;transition-duration:4s"/>${n}</svg>`};
+const tl=()=>{const e=[['Siglo XX','Aspirado industrial en Reino Unido'],['Expansión','Janitorial services en EE. UU. y Europa'],['Honduras','Banca y maquila en las grandes urbes'],['Danlí','Sector informal y fragmentado'],['2026','Nace AseoExpress Danlí']];let n='';e.forEach(([a,b],i)=>n+=`<g class="nd" style="--d:${i*.8}"><circle cx="${60+i*130}" cy="80" r="7" fill="#c9a46b"/><text x="${60+i*130}" y="50" style="font:500 16px var(--serif);fill:#c9a46b">${a}</text><foreignObject x="${i*130-4}" y="100" width="128" height="90"><p xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px;text-align:center;line-height:1.3">${b}</p></foreignObject></g>`);
+return `<svg viewBox="0 0 640 190"><path class="ln" pathLength="1" d="M20 80H620" style="--d:0;transition-duration:5s"/>${n}</svg>`};
+const S=[
+[15,0,`<p class="sub rv">Universidad Católica de Honduras · Grupo 2</p><h1 class="rv" style="--d:.2">Sistema de<b>GESTIÓN DE LA CALIDAD</b></h1><p class="rv" style="--d:.5;margin-top:1em">AseoExpress Danlí · Norma ISO 9001 · Ing. Marvin Cárdenas Bueso</p><p class="rv" style="--d:.7;font-size:.85rem;opacity:.7;margin-top:.8em">David Ortiz · Eduin Gutiérrez · Haslyn Soto · Stefany Pastrana · Zinry Bucardo</p>`],
+[30,1,`<h2>¿Quién limpia con garantía?</h2>${L(['En Danlí el aseo se hace sin contrato, sin supervisión y sin garantías.','AseoExpress lo convierte en un servicio medible, seguro y respaldado por un modelo de calidad.','Recorreremos los 10 apartados de la norma aplicados a nuestra empresa.'])}`],
+[40,0,`<h2>De un oficio informal a una empresa</h2>${tl()}<p class="rv" style="--d:4.2">Ubicada en el Mall La Cumbre, formaliza sus operaciones en 2026 como la primera empresa nativa de outsourcing de limpieza en el oriente del país.</p>`],
+[60,1,`<h2>Importancia de las 9S</h2><div class="cols"><div>${ring()}</div><div>${L(['Seiri y Seiton: clasificar y ubicar, paños por color.','Seiso y Seiketsu: limpieza y control visual con uniforme y checklists.','Shitsuke, Shikari, Shitsukoku: disciplina, constancia y compromiso.','Seishoo y Seido: coordinación y Hoja de Conformidad.'])}</div></div>`],
+[45,0,`<h2>Planeación estratégica</h2>${C([['Misión','Soluciones profesionales de limpieza para comercios y hogares de Danlí.'],['Visión','Líder de confianza en el oriente de Honduras al 2030.'],['Valores','Honestidad, puntualidad, responsabilidad social, calidad y trabajo en equipo.'],['Política de calidad','Mejora continua y 9S con garantía de conformidad en cada entrega.']])}`],
+[45,1,`<h2>Contexto de la organización</h2><div class="cols"><div><h3>Externo</h3>${L(['Crecimiento comercial, hotelero y residencial','Código del Trabajo, IHSS y SAR','Competencia informal y desconfianza social'])}</div><div><h3>Interno</h3>${L(['Personal formal; riesgo de rotación','Bodega en Mall La Cumbre y kits por cuadrilla','Empresa nueva: capital y experiencia limitados'])}</div></div>`],
+[40,0,`<h2>Liderazgo</h2>${L(['La Gerencia General rinde cuentas sobre la eficacia del SGC.','Alinea política y objetivos con el contexto, la misión y la visión.','Garantiza recursos y respalda a los supervisores de campo.','Enfoque al cliente: Hoja de Conformidad firmada en cada servicio.'])}<svg viewBox="0 0 600 100" style="margin-top:1rem"><path class="ln" pathLength="1" d="M300 30V45H100V62M300 45V62M300 45H500V62" style="--d:1"/><g class="nd" style="--d:0"><rect x="220" y="0" width="160" height="30"/><text x="300" y="20">Gerencia General</text></g><g class="nd" style="--d:2"><rect x="30" y="62" width="140" height="30"/><text x="100" y="82">Supervisores</text></g><g class="nd" style="--d:2.3"><rect x="230" y="62" width="140" height="30"/><text x="300" y="82">Operaciones</text></g><g class="nd" style="--d:2.6"><rect x="430" y="62" width="140" height="30"/><text x="500" y="82">Cuadrillas</text></g></svg>`],
+[50,1,`<h2>Planeación: metas de calidad</h2><div class="gauges">${G(95,'Satisfacción del cliente','>95%',0)}${G(98,'Puntualidad de cuadrillas','98%',1)}${G(2,'Re-trabajos mensuales','<2%',2)}</div>${L(['Riesgo: rotación de personal → contratos formales e IHSS','Oportunidad: expansión B2B en gastronomía y hotelería'])}`],
+[75,0,`<h2>Mapa de procesos del servicio</h2>${flow()}<p class="rv" style="--d:6">Tres fases: inicio y desplazamiento, ejecución con control de calidad, y cierre con trazabilidad documental.</p>`],
+[40,1,`<h2>Apoyo</h2>${C([['Recursos','Personal formal, bodega central, EPP y uniformes Dry-Fit.'],['Competencia','Perfiles de puesto y capacitación en químicos y contaminación cruzada.'],['Comunicación','Reuniones breves, mensajería y redes sociales.'],['Información documentada','Manuales, checklists y Hojas de Conformidad controlados.']])}`],
+[60,0,`<h2>Operación</h2>${L(['Requisitos: perfiles de cuadrilla, alcance del área y protocolos de seguridad.','Documentación: guías de proceso y checklist por servicio.','Conformidad: verificación contra el checklist y firma del cliente.','Salida no conforme: corrección inmediata antes de retirarse y registro.','Trazabilidad: archivo físico y digital de cada servicio.','Cambios: evaluar recursos y capacitar antes de aplicarlos.'])}`],
+[40,1,`<h2>Evaluación del desempeño</h2>${B('Satisfacción del cliente (Hoja de Conformidad)',95,'meta 95%')}${B('Puntualidad en rutas',98,'meta 98%')}${B('Servicios sin re-trabajo',98,'meta 98%')}<p class="rv" style="--d:1">Se mide por área, puesto y competencias, con supervisión en campo y revisión periódica de la Gerencia.</p>`],
+[30,0,`<h2>Mejora continua</h2><div class="cols"><div>${pdca()}</div><div>${L(['Analizar inconformidades de la Hoja de Conformidad.','Definir acciones correctivas y responsables.','Estandarizar lo que funciona en manuales y checklists.'])}</div></div>`],
+[22,1,`<h2>Calidad que se firma</h2><p class="rv">Un SGC convierte la limpieza en un servicio confiable, medible y en mejora constante. AseoExpress Danlí demuestra su calidad en cada visita.</p>`],
+[8,0,`<p class="sub rv">AseoExpress Danlí</p><h1 class="rv" style="--d:.2">¡Muchas<b>GRACIAS!</b></h1><p class="rv" style="--d:.6;margin-top:1em">Calidad que se firma, en cada servicio.</p><p class="rv" style="--d:.8;font-size:.85rem;opacity:.75;margin-top:.8em">Grupo 2 · David Ortiz · Eduin Gutiérrez · Haslyn Soto · Stefany Pastrana · Zinry Bucardo</p>`]
+];
+/* Pega aquí enlaces directos .mp4 (uno por diapositiva, en orden). Vacío = usa assets/video/NN.mp4 o el fondo animado */
+const A='https://assets.mixkit.co/';
+const M=id=>typeof id=='string'?A+id:A+'videos/'+id+'/'+id+'-720.mp4';
+const VIDEOS=[49064,5319,21380,18199,45039,36522,'active_storage/video_items/100319/1722990360/100319-video-360.mp4',48835,45041,48757,49063,45040,34661,10340,29385].map(M);
+const deck=document.getElementById('deck');
+S.forEach(([sec,lt,h],i)=>{const n=String(i+1).padStart(2,'0');deck.insertAdjacentHTML('beforeend',`<section class="slide"><div class="bg"><video muted loop playsinline preload="metadata" src="${VIDEOS[i]||'assets/video/'+n+'.mp4'}" onerror="if(this.dataset.u)return;if(this.src.includes('-720.')){this.src=this.src.replace('-720.','-360.');if(this.closest('.slide').classList.contains('on'))this.play()}else this.remove()"></video></div><div class="strip"></div><div class="panel ${lt?'light':''}">${h}</div></section>`)});
+const sl=[...document.querySelectorAll('.slide')];let k=-1,timer=null;
+function go(i){i=Math.max(0,Math.min(sl.length-1,i));if(i==k)return;sl.forEach(s=>s.classList.remove('on'));sl[i].classList.add('on');k=i;document.getElementById('num').textContent=(i+1)+' / '+sl.length;sl.forEach((o,j)=>{const v=o.querySelector('video');if(v){j==i?v.play().catch(()=>{}):v.pause()}})}
+function play(){clearTimeout(timer);const bar=document.querySelector('#hud i'),tot=S.reduce((a,b)=>a+b[0],0);
+const run=i=>{const acc=S.slice(0,i).reduce((a,b)=>a+b[0],0);bar.style.transition='none';bar.style.width=acc/tot*100+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition=`width ${S[i][0]}s linear`;bar.style.width=(acc+S[i][0])/tot*100+'%'}));go(i);timer=setTimeout(()=>{if(i<S.length-1)run(i+1)},S[i][0]*1000)};run(0)}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '){clearTimeout(timer);go(k+1)}if(e.key=='ArrowLeft'){clearTimeout(timer);go(k-1)}if(e.key=='f'||e.key=='F')document.documentElement.requestFullscreen?.();if(e.key=='a'||e.key=='A')play()});
+deck.addEventListener('click',e=>{clearTimeout(timer);go(e.clientX<innerWidth/3?k-1:k+1)});
+const DB=new Promise(r=>{try{const q=indexedDB.open('aseo',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const setV=(i,b)=>{let v=sl[i].querySelector('.bg video');if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;sl[i].querySelector('.bg').prepend(v)}v.dataset.u=1;v.src=URL.createObjectURL(b);if(i==k)v.play().catch(()=>{})};
+DB.then(d=>{if(!d)return;sl.forEach((_,i)=>{try{const g=d.transaction('v').objectStore('v').get(i);g.onsuccess=()=>g.result&&setV(i,g.result)}catch(e){}})});
+const pick=document.createElement('input');pick.type='file';pick.accept='video/*';
+pick.onchange=async()=>{const f=pick.files[0];if(!f)return;setV(k,f);const d=await DB;if(d)try{d.transaction('v','readwrite').objectStore('v').put(f,k)}catch(e){}};
+addEventListener('keydown',e=>{if(e.key=='v'||e.key=='V')pick.click()});
+go(0);
+</script></body></html>
